@@ -7,9 +7,10 @@ import { sendResultEmail, FeedbackSummary } from "@/lib/email";
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const { verdict } = await req.json();
 
     if (verdict !== "selected" && verdict !== "rejected") {
@@ -19,7 +20,7 @@ export async function POST(
       );
     }
 
-    const sessionRef = db.collection("robotSessions").doc(params.id);
+    const sessionRef = db.collection("robotSessions").doc(id);
     const sessionSnap = await sessionRef.get();
 
     if (!sessionSnap.exists) {
