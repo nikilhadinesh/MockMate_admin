@@ -26,7 +26,7 @@ export async function groqTranscribeAudio(audioBuffer: Buffer, filename = "answe
   if (!apiKey) throw new Error("GROQ_API_KEY missing in env");
 
   const formData = new FormData();
-  const blob = new Blob([audioBuffer], { type: "audio/wav" });
+  const blob = new Blob([new Uint8Array(audioBuffer)], { type: "audio/wav" });
   formData.append("file", blob, filename);
   formData.append("model", "whisper-large-v3-turbo");
 
