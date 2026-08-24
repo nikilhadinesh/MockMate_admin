@@ -1,0 +1,20 @@
+# pi-robot-server/requirements.txt
+# Pi Zero 2 W la install pannurathukku:
+#   pip3 install -r requirements.txt
+#
+# Note: adafruit-circuitpython-neopixel and gpiozero installation ku
+# system-level setup venum (raspi-config la SPI/GPIO enable pannanum).
+# Hardware illama test pannanum na, ivangala comment out pannitu run pannalam -
+# server automatic ah simulation mode ku fall back aagum.
+
+Flask==3.0.3
+requests==2.32.3
+sounddevice==0.4.7
+numpy==1.26.4
+pyttsx3==2.90
+
+# Hardware-specific (Pi mattum, dev machine la install aagaadhu):
+# adafruit-circuitpython-neopixel==6.3.12
+# adafruit-blinka==8.50.0
+# gpiozero==2.0.1
+# RPi.GPIO==0.7.1
