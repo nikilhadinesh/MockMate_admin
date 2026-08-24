@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { getDashboardStats, getRecentInterviews } from "@/lib/operations";
 import BroadcastPanel from "./BroadcastPanel";
 import LogoutButton from "./LogoutButton";
-import { Users, FileText, MessageSquareText } from "lucide-react";
+import { Users, FileText, MessageSquareText, Bot } from "lucide-react";
 
 export default async function DashboardPage() {
   const authed = await isAdminAuthenticated();
@@ -21,7 +22,17 @@ export default async function DashboardPage() {
           <h1 className="text-2xl font-bold">MockMate Admin</h1>
           <p className="text-slate-400 text-sm mt-1">Connected to the live MockMate database</p>
         </div>
-        <LogoutButton />
+        <div className="flex items-center gap-3">
+          {/* Robot interview page ku poga button — govt job mock interview start panna */}
+          <Link
+            href="/dashboard/robot-interview"
+            className="flex items-center gap-2 bg-[#10b981] hover:bg-[#0ea371] text-[#0b111e] font-medium text-sm px-4 py-2.5 rounded-lg transition-colors"
+          >
+            <Bot className="w-4 h-4" />
+            Robot Interview
+          </Link>
+          <LogoutButton />
+        </div>
       </div>
 
       {/* Stats */}
