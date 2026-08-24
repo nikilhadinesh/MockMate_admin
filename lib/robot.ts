@@ -39,6 +39,7 @@ export async function robotMoveHead(pan: number, tilt: number) {
 
 // Question sonna udane green (listening) ku maathrom — convenience wrapper
 export async function speakThenListen(text: string) {
-  await robotSpeak(text);
+  const spokeOk = await robotSpeak(text);
   await robotSetLed("green");
+  return spokeOk;
 }
