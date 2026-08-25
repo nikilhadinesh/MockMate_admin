@@ -17,6 +17,7 @@ interface CreateInterviewBody {
   amount?: number;
   isVisible?: boolean;
   isPremium?: boolean;
+  coverImage?: string;
   notifyUsers?: boolean;
 }
 
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const body: CreateInterviewBody = await req.json();
-    const { role, companyName, type, level, techstack, amount, isVisible, isPremium, notifyUsers } = body;
+    const { role, companyName, type, level, techstack, amount, isVisible, isPremium, coverImage, notifyUsers } = body;
 
     if (!role?.trim() || !type?.trim() || !level?.trim()) {
       return NextResponse.json(
@@ -51,6 +52,7 @@ export async function POST(req: NextRequest) {
       amount: amount || 8,
       isVisible: isVisible ?? true,
       isPremium: isPremium ?? false,
+      coverImage,
       notifyUsers: notifyUsers ?? true,
     });
 

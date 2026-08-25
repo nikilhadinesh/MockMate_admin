@@ -313,6 +313,7 @@ export async function createCompanyInterview({
   amount = 8,
   isVisible = true,
   isPremium = false,
+  coverImage,
   notifyUsers = true,
 }: {
   role: string;
@@ -323,6 +324,7 @@ export async function createCompanyInterview({
   amount?: number;
   isVisible?: boolean;
   isPremium?: boolean;
+  coverImage?: string; // admin manually pick pannina cover path (e.g. "/covers/22.png") — kudukalana random-ah pick aagum
   notifyUsers?: boolean;
 }) {
   try {
@@ -360,7 +362,7 @@ export async function createCompanyInterview({
       techstack,
       questions,
       finalized: true,
-      coverImage: getRandomInterviewCover(),
+      coverImage: coverImage?.trim() ? coverImage.trim() : getRandomInterviewCover(),
       createdAt: new Date().toISOString(),
       isVisible,
       isPremium, // free-a irukuma illa premium-a nu decide pandra field (main app-la already use aaguthu)

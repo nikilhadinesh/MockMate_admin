@@ -11,6 +11,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Briefcase, Loader2, Sparkles } from "lucide-react";
+import { interviewCovers } from "@/lib/interview-covers";
 
 const TYPE_OPTIONS = ["Technical", "Behavioral", "Mixed"];
 const LEVEL_OPTIONS = ["Junior", "Mid", "Senior"];
@@ -26,6 +27,7 @@ export default function NewCompanyInterviewPage() {
     amount: 8,
     isVisible: true,
     isPremium: false,
+    coverImage: "", // empty = pick random cover automatically
     notifyUsers: true,
   });
   const [loading, setLoading] = useState(false);
@@ -127,6 +129,25 @@ export default function NewCompanyInterviewPage() {
           onChange={(v) => updateField("techstack", v)}
           placeholder="e.g. React, Node.js, MongoDB"
         />
+
+        <div>
+          <label className="block text-sm text-slate-400 mb-1.5">Cover Image</label>
+          <select
+            value={form.coverImage}
+            onChange={(e) => updateField("coverImage", e.target.value)}
+            className="w-full bg-[#111827] border border-white/10 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-1 focus:ring-[#10b981]"
+          >
+            <option value="">Random (default)</option>
+            {interviewCovers.map((cover) => (
+              <option key={cover} value={`/covers${cover}`}>
+                {cover.replace("/", "")}
+              </option>
+            ))}
+          </select>
+          <p className="text-xs text-slate-600 mt-1.5">
+            Leave on "Random" to auto-pick one, or choose a specific cover shown on the interview card in the main app.
+          </p>
+        </div>
 
         <div>
           <label className="block text-sm text-slate-400 mb-1.5">Number of Questions</label>
