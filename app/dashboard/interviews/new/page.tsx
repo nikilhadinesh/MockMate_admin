@@ -25,6 +25,7 @@ export default function NewCompanyInterviewPage() {
     techstack: "",
     amount: 8,
     isVisible: true,
+    isPremium: false,
     notifyUsers: true,
   });
   const [loading, setLoading] = useState(false);
@@ -144,6 +145,11 @@ export default function NewCompanyInterviewPage() {
             label="Visible to users immediately"
             checked={form.isVisible}
             onChange={(v) => updateField("isVisible", v)}
+          />
+          <Checkbox
+            label="Premium interview (locked behind unlock / subscription)"
+            checked={form.isPremium}
+            onChange={(v) => updateField("isPremium", v)}
           />
           <Checkbox
             label="Notify all users about this new interview"

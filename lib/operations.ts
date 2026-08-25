@@ -92,6 +92,71 @@ export async function getCollectionDocuments(collectionName: string, limit = 100
 }
 
 // ============================================================
+// ✏️ EDIT DOCUMENT — All Collections page-la irundhu direct-ah
+// oru document oda fields edit panna ithu use pandrom. Value
+// string-ah varum (form input-la irundhu), so JSON.parse pannitu
+// try pandrom (number/boolean/array/object correct-ah save aaga),
+// parse fail aana raw string-ah save pandrom.
+// ============================================================
+function coerceFieldValue(raw: string) {
+  const trimmed = raw.trim();
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    return raw; // plain string (e.g. "Frontend Developer") — JSON.parse fail aagum, adha as-is store pannu
+  }
+}
+
+export async function updateDocumentField({
+  collectionName,
+  docId,
+  fieldPath,
+  rawValue,
+}: {
+  collectionName: string;
+  docId: string;
+  fieldPath: string;
+  rawValue: string;
+}) {
+  try {
+    if (!collectionName || !docId || !fieldPath) {
+      return { success: false, error: "collectionName, docId and fieldPath are required" };
+    }
+
+    const value = coerceFieldValue(rawValue);
+    await db.collection(collectionName).doc(docId).update({ [fieldPath]: value });
+
+    return { success: true, value };
+  } catch (error) {
+    console.error("Error updating document field:", error);
+    return { success: false, error: "Failed to update field" };
+  }
+}
+
+// Full-document replace (used by the "Edit as JSON" mode) — merge:true
+// pannurathunala kudukra fields mattum update aagum, mothama overwrite aagathu.
+export async function updateDocumentFields({
+  collectionName,
+  docId,
+  data,
+}: {
+  collectionName: string;
+  docId: string;
+  data: Record<string, any>;
+}) {
+  try {
+    if (!collectionName || !docId) {
+      return { success: false, error: "collectionName and docId are required" };
+    }
+    await db.collection(collectionName).doc(docId).set(data, { merge: true });
+    return { success: true };
+  } catch (error) {
+    console.error("Error updating document:", error);
+    return { success: false, error: "Failed to update document" };
+  }
+}
+
+// ============================================================
 // 📢 BROADCAST NOTIFICATIONS — same logic as main MockMate app's
 // lib/actions/general.action.ts -> broadcastNotification()
 // ============================================================
@@ -247,6 +312,7 @@ export async function createCompanyInterview({
   techstack,
   amount = 8,
   isVisible = true,
+  isPremium = false,
   notifyUsers = true,
 }: {
   role: string;
@@ -256,6 +322,7 @@ export async function createCompanyInterview({
   techstack: string[];
   amount?: number;
   isVisible?: boolean;
+  isPremium?: boolean;
   notifyUsers?: boolean;
 }) {
   try {
@@ -296,6 +363,7 @@ export async function createCompanyInterview({
       coverImage: getRandomInterviewCover(),
       createdAt: new Date().toISOString(),
       isVisible,
+      isPremium, // free-a irukuma illa premium-a nu decide pandra field (main app-la already use aaguthu)
     };
 
     if (companyName?.trim()) {

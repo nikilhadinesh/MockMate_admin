@@ -16,6 +16,7 @@ interface CreateInterviewBody {
   techstack: string; // comma-separated from the form
   amount?: number;
   isVisible?: boolean;
+  isPremium?: boolean;
   notifyUsers?: boolean;
 }
 
@@ -27,7 +28,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const body: CreateInterviewBody = await req.json();
-    const { role, companyName, type, level, techstack, amount, isVisible, notifyUsers } = body;
+    const { role, companyName, type, level, techstack, amount, isVisible, isPremium, notifyUsers } = body;
 
     if (!role?.trim() || !type?.trim() || !level?.trim()) {
       return NextResponse.json(
@@ -49,6 +50,7 @@ export async function POST(req: NextRequest) {
       techstack: techstackArr,
       amount: amount || 8,
       isVisible: isVisible ?? true,
+      isPremium: isPremium ?? false,
       notifyUsers: notifyUsers ?? true,
     });
 

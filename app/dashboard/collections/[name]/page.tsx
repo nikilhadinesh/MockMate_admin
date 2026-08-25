@@ -8,7 +8,7 @@ import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { getCollectionDocuments } from "@/lib/operations";
 import { ArrowLeft, FileJson } from "lucide-react";
-import DocField from "../DocField";
+import DocCard from "../DocCard";
 
 export default async function CollectionDetailPage({
   params,
@@ -47,19 +47,13 @@ export default async function CollectionDetailPage({
         <p className="text-slate-500 text-sm">No documents in this collection yet.</p>
       ) : (
         <div className="grid gap-3">
-          {documents.map((doc) => {
-            const { id, ...fields } = doc as { id: string; [key: string]: unknown };
-            return (
-              <div key={id} className="bg-[#0b111e] border border-[#1e293b] rounded-2xl p-4">
-                <p className="text-xs text-slate-500 mb-2 font-mono break-all">{id}</p>
-                <div className="divide-y divide-[#1e293b]/60">
-                  {Object.entries(fields).map(([key, value]) => (
-                    <DocField key={key} label={key} value={value} />
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+          {documents.map((doc) => (
+            <DocCard
+              key={(doc as { id: string }).id}
+              collectionName={decodeURIComponent(name)}
+              doc={doc as { id: string; [key: string]: unknown }}
+            />
+          ))}
         </div>
       )}
     </div>

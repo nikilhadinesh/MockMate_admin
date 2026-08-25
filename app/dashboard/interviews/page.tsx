@@ -83,6 +83,15 @@ export default async function CompanyInterviewsPage() {
                   {iv.isVisible ? "Visible" : "Hidden"}
                 </span>
               </div>
+              {iv.isPremium ? (
+                <span className="inline-flex items-center gap-1 text-xs text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-full mt-3">
+                  Premium
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 text-xs text-slate-500 bg-slate-500/10 px-2.5 py-1 rounded-full mt-3">
+                  Free
+                </span>
+              )}
             </div>
           ))}
         </div>
